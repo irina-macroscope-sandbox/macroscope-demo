@@ -84,6 +84,7 @@ export const createUser = async (input: RegisterInput): Promise<RegisteredUser> 
 export const login = async (userPayload: any) => {
   const email = userPayload.email?.trim();
   const password = userPayload.password?.trim();
+  console.log(`Login attempt for ${email}`);
 
   if (!email) {
     throw new HttpException(422, { errors: { email: ["can't be blank"] } });
